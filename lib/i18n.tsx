@@ -91,7 +91,6 @@ const en = {
   forgot: "Forgot your passphrase? Erase all data",
   showPassphrase: "Show passphrase",
   hidePassphrase: "Hide passphrase",
-
   tutorial: "Tutorial",
   tutorialTitle: "How Mitsitsy works",
   tutorialWatch: "Watch the tutorial",
@@ -170,6 +169,8 @@ const en = {
   salary: "Monthly salary",
   goalTarget: "Target amount",
   goalSaved: "Already saved",
+  suggestApplied: "Suggested expenses added to your list.",
+  suggestShowAgain: "Show the suggestions again",
 };
 
 export type Key = keyof typeof en;
@@ -258,7 +259,6 @@ const fr: Dict = {
   forgot: "Phrase secrète oubliée ? Effacer toutes les données",
   showPassphrase: "Afficher la phrase secrète",
   hidePassphrase: "Masquer la phrase secrète",
-
   tutorial: "Tutoriel",
   tutorialTitle: "Comment fonctionne Mitsitsy",
   tutorialWatch: "Voir le tutoriel",
@@ -340,6 +340,8 @@ const fr: Dict = {
   salary: "Salaire mensuel",
   goalTarget: "Montant visé",
   goalSaved: "Déjà épargné",
+  suggestApplied: "Les dépenses suggérées ont été ajoutées à votre liste.",
+  suggestShowAgain: "Revoir les suggestions",
 };
 
 const mg: Dict = {
@@ -508,6 +510,8 @@ const mg: Dict = {
   salary: "Karama isam-bolana",
   goalTarget: "Vola tiana ho tratra",
   goalSaved: "Efa voatahiry",
+  suggestApplied: "Tafiditra tao amin’ny lisitrao ny fandaniana naroso.",
+  suggestShowAgain: "Aseho indray ny soso-kevitra",
 };
 
 const dictionaries: Record<Lang, Dict> = { en, fr, mg };

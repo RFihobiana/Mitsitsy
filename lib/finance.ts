@@ -11,7 +11,7 @@ export interface Expense {
   label: string;
   amount: number;
   kind: Kind;
-  template?: boolean; // added by the suggestions, replaced when applied again
+  template?: string; // suggestion line key; these are replaced when suggestions are applied again
 }
 
 export interface FinanceState {

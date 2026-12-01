@@ -1,6 +1,7 @@
 "use client";
 
-import { Lightbulb } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle2, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -26,6 +27,7 @@ export function SuggestionsCard({
   setState: (s: FinanceState) => void;
 }) {
   const { t, lang } = useI18n();
+  const [reopen, setReopen] = useState(false);
   const fmt = (n: number) => money(n, lang, state.currency);
   const c = compute(state);
 
@@ -37,7 +39,20 @@ export function SuggestionsCard({
   const total = items.reduce((sum, i) => sum + i.amount, 0);
   const cushion = c.spendable - total;
 
-  const choose = (id: string) =>
+  // Applied = every suggested line already exists with the same amount.
+  // Any change to salary, savings share or place changes the amounts, so the list reopens by itself.
+  const applied =
+    items.length > 0 &&
+    items.every((i) =>
+      state.expenses.some(
+        (e) =>
+          e.template === i.key && e.amount === i.amount && e.kind === i.kind,
+      ),
+    );
+  const showList = !applied || reopen;
+
+  const choose = (id: string) => {
+    setReopen(false);
     setState({
       ...state,
       placeId: id,
@@ -48,6 +63,7 @@ export function SuggestionsCard({
             : state.currency
           : "Ar",
     });
+  };
 
   const apply = () => {
     const mine = state.expenses.filter((e) => !e.template);
@@ -56,8 +72,9 @@ export function SuggestionsCard({
       label: t(i.key),
       amount: i.amount,
       kind: i.kind,
-      template: true,
+      template: i.key,
     }));
+    setReopen(false);
     setState({ ...state, expenses: [...created, ...mine] });
   };
 
@@ -128,7 +145,7 @@ export function SuggestionsCard({
           <p className="text-sm text-muted-foreground">
             {t("suggestNeedSalary")}
           </p>
-        ) : (
+        ) : showList ? (
           <>
             <ul className="text-sm">
               {items.map((i) => (
@@ -160,6 +177,23 @@ export function SuggestionsCard({
             <Button onClick={apply}>{t("suggestApply")}</Button>
             <p className="text-xs text-muted-foreground">{t("suggestNote")}</p>
           </>
+        ) : (
+          <div className="grid animate-pop gap-3 rounded-md border border-primary/40 bg-primary/10 p-4">
+            <p className="flex items-center gap-2 text-sm font-medium">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
+              {t("suggestApplied")}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {t("suggestCushion", { cushion: fmt(cushion) })}
+            </p>
+            <Button
+              variant="outline"
+              className="w-fit"
+              onClick={() => setReopen(true)}
+            >
+              {t("suggestShowAgain")}
+            </Button>
+          </div>
         )}
       </CardContent>
     </Card>
