@@ -12,6 +12,7 @@ import { useI18n } from "@/lib/i18n";
 import { AUTO_LOCK_CHOICES, useSettings } from "@/lib/settings";
 import { MIN_PASSPHRASE_LENGTH, useVault } from "@/lib/vault";
 import { cn } from "@/lib/utils";
+import { ProfileFields } from "@/components/profile-fields";
 
 type Msg = { ok: boolean; text: string };
 
@@ -24,6 +25,55 @@ const Notice = ({ m }: { m: Msg | null }) =>
       {m.text}
     </p>
   ) : null;
+function ProfileCard() {
+  const { t } = useI18n();
+  const { activeProfile, updateProfile, switchProfile } = useVault();
+  const [name, setName] = useState(activeProfile?.name ?? "");
+  const [saved, setSaved] = useState(false);
+  if (!activeProfile) return null;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{t("profileSection")}</CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        <ProfileFields
+          name={name}
+          avatar={activeProfile.avatar}
+          onName={(v) => {
+            setName(v);
+            setSaved(false);
+          }}
+          onAvatar={(a) => updateProfile({ avatar: a ?? null })}
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            onClick={() => {
+              updateProfile({ name });
+              setSaved(true);
+            }}
+            disabled={!name.trim()}
+          >
+            {t("profileSave")}
+          </Button>
+          {saved && (
+            <span role="status" className="text-sm text-primary">
+              {t("profileSaved")}
+            </span>
+          )}
+          <Link
+            href="/"
+            onClick={switchProfile}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            {t("switchProfile")}
+          </Link>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export function SettingsView() {
   const { t } = useI18n();
@@ -33,7 +83,8 @@ export function SettingsView() {
     changePassphrase,
     exportBackup,
     importBackup,
-    eraseAll,
+    activeProfile,
+    deleteProfile,
   } = useVault();
   const { settings, update } = useSettings();
   const unlocked = status === "unlocked";
@@ -117,6 +168,7 @@ export function SettingsView() {
         </Card>
       ) : (
         <>
+          <ProfileCard key={activeProfile?.id} />
           <Card>
             <CardHeader>
               <CardTitle>{t("securityTitle")}</CardTitle>
@@ -218,10 +270,12 @@ export function SettingsView() {
                 <Button
                   variant="ghost"
                   onClick={() =>
-                    window.confirm(t("eraseConfirm")) && eraseAll()
+                    activeProfile &&
+                    window.confirm(t("deleteProfileConfirm")) &&
+                    deleteProfile(activeProfile.id)
                   }
                 >
-                  <Trash2 className="h-4 w-4" /> {t("eraseAll")}
+                  <Trash2 className="h-4 w-4" /> {t("deleteProfile")}
                 </Button>
               </div>
               {backup && (
