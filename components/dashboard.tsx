@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { AnimatedNumber } from "@/components/animated-number";
 import { DonutChart } from "@/components/donut-chart";
@@ -25,6 +25,8 @@ import { cn } from "@/lib/utils";
 import { useVault } from "@/lib/vault";
 import { SuggestionsCard } from "@/components/suggestions-card";
 import { GoalReached } from "@/components/goal-reached";
+
+const MAX_SHARE = 100;
 
 const toNumber = parseAmount;
 
@@ -63,6 +65,18 @@ export function Dashboard({
   const [label, setLabel] = useState("");
   const [amount, setAmount] = useState("");
   const [kind, setKind] = useState<Kind>("need");
+  const [shareText, setShareText] = useState(String(state.savingsPercent));
+
+  // Keeps the typed field in step with the slider and with clamped values.
+  useEffect(() => {
+    setShareText(String(state.savingsPercent));
+  }, [state.savingsPercent]);
+
+  const setShare = (n: number) =>
+    setState({
+      ...state,
+      savingsPercent: Math.min(MAX_SHARE, Math.max(0, Math.round(n))),
+    });
 
   const addExpense = () => {
     const value = toNumber(amount);
@@ -115,21 +129,44 @@ export function Dashboard({
               />
             </div>
             <div className="grid gap-1.5" data-tour="share">
-              <Label htmlFor="pct">
-                {t("savingsShare", { pct: state.savingsPercent })}
-              </Label>
-              <input
-                id="pct"
-                type="range"
-                min={0}
-                max={60}
-                value={state.savingsPercent}
-                onChange={(e) =>
-                  setState({ ...state, savingsPercent: Number(e.target.value) })
-                }
-                className="h-2 w-full cursor-pointer accent-[hsl(var(--primary))]"
-              />
+              <Label htmlFor="pct-number">{t("savingsShareLabel")}</Label>
+              <div className="flex items-center gap-3">
+                <div className="relative w-24 shrink-0">
+                  <Input
+                    id="pct-number"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={MAX_SHARE}
+                    step={1}
+                    value={shareText}
+                    className="pr-8 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      setShareText(v);
+                      if (v !== "" && Number.isFinite(Number(v)))
+                        setShare(Number(v));
+                    }}
+                    onBlur={() => setShareText(String(state.savingsPercent))}
+                  />
+                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                    %
+                  </span>
+                </div>
+                <input
+                  id="pct"
+                  type="range"
+                  min={0}
+                  max={MAX_SHARE}
+                  step={1}
+                  value={state.savingsPercent}
+                  aria-label={t("savingsShareLabel")}
+                  onChange={(e) => setShare(Number(e.target.value))}
+                  className="h-2 w-full cursor-pointer accent-[hsl(var(--primary))]"
+                />
+              </div>
             </div>
+
             <div className="grid grid-cols-2 gap-3 rounded-md bg-muted p-3 text-sm">
               <div>
                 <p className="text-muted-foreground">{t("saveFirst")}</p>

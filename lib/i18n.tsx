@@ -198,6 +198,7 @@ const en = {
   installApp: "Install the app",
   installIosTitle: "Install on iPhone or iPad",
   installIosSteps: "Tap the Share button in Safari, then “Add to Home Screen”.",
+  savingsShareLabel: "Share to save (%)",
 };
 
 export type Key = keyof typeof en;
@@ -398,6 +399,7 @@ const fr: Dict = {
   installIosTitle: "Installer sur iPhone ou iPad",
   installIosSteps:
     "Appuyez sur le bouton Partager dans Safari, puis sur « Sur l’écran d’accueil ».",
+  savingsShareLabel: "Part à épargner (%)",
 };
 
 const mg: Dict = {
@@ -597,6 +599,7 @@ const mg: Dict = {
   installIosTitle: "Apetraho amin’ny iPhone na iPad",
   installIosSteps:
     "Tsindrio ny bokotra Zaraina ao amin’ny Safari, dia « Ampio amin’ny efijery fandraisana ».",
+  savingsShareLabel: "Anjara hotehirizina (%)",
 };
 
 const dictionaries: Record<Lang, Dict> = { en, fr, mg };
