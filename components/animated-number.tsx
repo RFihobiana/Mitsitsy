@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Counts smoothly from the previous value to the new one. */
-export function AnimatedNumber({ value, format }: { value: number; format: (n: number) => string }) {
+export function AnimatedNumber({
+  value,
+  format,
+  full,
+}: {
+  value: number;
+  format: (n: number) => string;
+  full?: (n: number) => string;
+}) {
   const [display, setDisplay] = useState(0);
   const from = useRef(0);
 
@@ -24,5 +32,5 @@ export function AnimatedNumber({ value, format }: { value: number; format: (n: n
     return () => cancelAnimationFrame(raf);
   }, [value]);
 
-  return <span>{format(display)}</span>;
+  return <span title={full?.(value)}>{format(display)}</span>;
 }

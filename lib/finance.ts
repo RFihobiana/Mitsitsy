@@ -34,13 +34,55 @@ export const DEFAULT_STATE: FinanceState = {
   currency: "Ar",
 };
 
-export function money(value: number, lang: string, currency = "Ar"): string {
-  const locale = lang === "en" ? "en-US" : "fr-FR";
-  const n = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(
-    Math.round(value),
-  );
+/** From this amount on, numbers are shown in compact form (1.25B, 1,25 Md). */
+const COMPACT_FROM = 1_000_000_000;
+
+/** Largest amount accepted: above it, browsers lose precision. */
+export const MAX_AMOUNT = Number.MAX_SAFE_INTEGER;
+
+/** Turns what the user typed into a safe amount (never NaN, negative or Infinity). */
+export function parseAmount(raw: string): number {
+  const n = Number(raw);
+  if (n === Infinity) return MAX_AMOUNT;
+  if (!Number.isFinite(n)) return 0;
+  return Math.min(MAX_AMOUNT, Math.max(0, n));
+}
+
+function withCurrency(n: string, currency: string): string {
   const c = currency.trim();
   return c ? `${n} ${c}` : n;
+}
+
+/** Display format: full digits for normal amounts, compact for very large ones. */
+export function money(value: number, lang: string, currency = "Ar"): string {
+  const locale = lang === "en" ? "en-US" : "fr-FR";
+  const rounded = Math.round(value);
+  const text =
+    Math.abs(rounded) >= COMPACT_FROM
+      ? new Intl.NumberFormat(locale, {
+          notation: "compact",
+          compactDisplay: "short",
+          maximumFractionDigits: 2,
+        }).format(rounded)
+      : new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(
+          rounded,
+        );
+  return withCurrency(text, currency);
+}
+
+/** Always the full number, used for tooltips. */
+export function moneyFull(
+  value: number,
+  lang: string,
+  currency = "Ar",
+): string {
+  const locale = lang === "en" ? "en-US" : "fr-FR";
+  return withCurrency(
+    new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(
+      Math.round(value),
+    ),
+    currency,
+  );
 }
 
 export function daysLeftInMonth(now = new Date()): number {

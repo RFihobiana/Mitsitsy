@@ -13,17 +13,19 @@ import {
   compute,
   goalDuration,
   money,
+  moneyFull,
+  parseAmount,
   projection,
   type Expense,
-  type Kind,
   type FinanceState,
+  type Kind,
 } from "@/lib/finance";
 import { useI18n, type Key } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useVault } from "@/lib/vault";
 import { SuggestionsCard } from "@/components/suggestions-card";
 
-const toNumber = (v: string) => Math.max(0, Number(v) || 0);
+const toNumber = parseAmount;
 
 export function Dashboard({
   sandbox,
@@ -34,6 +36,7 @@ export function Dashboard({
   const vault = useVault();
   const { state, setState } = sandbox ?? vault;
   const fmt = (n: number) => money(n, lang, state.currency);
+  const fullFmt = (n: number) => moneyFull(n, lang, state.currency);
   const c = compute(state);
   const points = projection(state, c.toSave, c.monthsToGoal);
 
@@ -130,13 +133,21 @@ export function Dashboard({
               <div>
                 <p className="text-muted-foreground">{t("saveFirst")}</p>
                 <p className="text-xl font-semibold text-primary">
-                  <AnimatedNumber value={c.toSave} format={fmt} />
+                  <AnimatedNumber
+                    full={fullFmt}
+                    value={c.toSave}
+                    format={fmt}
+                  />
                 </p>
               </div>
               <div>
                 <p className="text-muted-foreground">{t("toSpend")}</p>
                 <p className="text-xl font-semibold">
-                  <AnimatedNumber value={c.spendable} format={fmt} />
+                  <AnimatedNumber
+                    full={fullFmt}
+                    value={c.spendable}
+                    format={fmt}
+                  />
                 </p>
               </div>
             </div>
@@ -149,11 +160,11 @@ export function Dashboard({
             <CardTitle>{t("overview")}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4">
-            <div className="grid grid-cols-3 gap-3 text-sm">
+            <div className="grid grid-cols-3 gap-3 text-sm [&_p]:break-words">
               <div>
                 <p className="text-muted-foreground">{t("spent")}</p>
                 <p className="font-semibold">
-                  <AnimatedNumber value={c.spent} format={fmt} />
+                  <AnimatedNumber full={fullFmt} value={c.spent} format={fmt} />
                 </p>
               </div>
               <div>
@@ -164,13 +175,17 @@ export function Dashboard({
                     overspent && "text-destructive",
                   )}
                 >
-                  <AnimatedNumber value={c.left} format={fmt} />
+                  <AnimatedNumber full={fullFmt} value={c.left} format={fmt} />
                 </p>
               </div>
               <div>
                 <p className="text-muted-foreground">{t("perDay")}</p>
                 <p className="font-semibold">
-                  <AnimatedNumber value={c.perDay} format={fmt} />
+                  <AnimatedNumber
+                    full={fullFmt}
+                    value={c.perDay}
+                    format={fmt}
+                  />
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {t("daysLeft", { n: c.days })}
@@ -287,12 +302,16 @@ export function Dashboard({
                     {t("salaryShort")}
                   </span>
                   <span className="text-lg font-semibold">
-                    <AnimatedNumber value={state.salary} format={fmt} />
+                    <AnimatedNumber
+                      full={fullFmt}
+                      value={state.salary}
+                      format={fmt}
+                    />
                   </span>
                 </>
               }
             />
-            <ul className="grid grid-cols-2 gap-2 text-sm">
+            <ul className="grid grid-cols-2 gap-2 text-sm [&_p]:break-words">
               {legend.map((l) => (
                 <li key={l.key} className="flex items-center gap-2">
                   <span className={cn("h-2.5 w-2.5 rounded-full", l.color)} />
