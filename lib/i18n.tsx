@@ -171,6 +171,33 @@ const en = {
   goalSaved: "Already saved",
   suggestApplied: "Suggested expenses added to your list.",
   suggestShowAgain: "Show the suggestions again",
+  profileDefault: "Profile",
+  profileName: "Name or nickname",
+  profileVisibleNote:
+    "The name and photo are shown on the lock screen, before unlocking. Use a nickname if you prefer.",
+  photoAdd: "Add a photo (optional)",
+  photoChange: "Change photo",
+  photoRemove: "Remove photo",
+  photoError:
+    "This image could not be used. Try a JPG, PNG or WebP file under 8 MB.",
+  pickTitle: "Who is using Mitsitsy?",
+  pickText: "Each profile has its own passphrase and its own encrypted data.",
+  profileAdd: "Add a profile",
+  profileNewTitle: "New profile",
+  switchProfile: "Switch profile",
+  backButton: "Back",
+  errCreateFailed:
+    "The profile could not be saved. Check that your browser has free storage.",
+  deleteProfile: "Delete this profile",
+  deleteProfileConfirm:
+    "Delete this profile and all its data on this device? This cannot be undone.",
+  forgotProfile: "Forgot your passphrase? Delete this profile",
+  profileSection: "Profile",
+  profileSave: "Save",
+  profileSaved: "Saved.",
+  installApp: "Install the app",
+  installIosTitle: "Install on iPhone or iPad",
+  installIosSteps: "Tap the Share button in Safari, then “Add to Home Screen”.",
 };
 
 export type Key = keyof typeof en;
@@ -342,6 +369,35 @@ const fr: Dict = {
   goalSaved: "Déjà épargné",
   suggestApplied: "Les dépenses suggérées ont été ajoutées à votre liste.",
   suggestShowAgain: "Revoir les suggestions",
+  profileDefault: "Profil",
+  profileName: "Nom ou pseudo",
+  profileVisibleNote:
+    "Le nom et la photo s’affichent sur l’écran de verrouillage, avant le déverrouillage. Utilisez un pseudo si vous préférez.",
+  photoAdd: "Ajouter une photo (facultatif)",
+  photoChange: "Changer la photo",
+  photoRemove: "Retirer la photo",
+  photoError:
+    "Cette image n’a pas pu être utilisée. Essayez un fichier JPG, PNG ou WebP de moins de 8 Mo.",
+  pickTitle: "Qui utilise Mitsitsy ?",
+  pickText:
+    "Chaque profil a sa propre phrase secrète et ses propres données chiffrées.",
+  profileAdd: "Ajouter un profil",
+  profileNewTitle: "Nouveau profil",
+  switchProfile: "Changer de profil",
+  backButton: "Retour",
+  errCreateFailed:
+    "Le profil n’a pas pu être enregistré. Vérifiez l’espace de stockage de votre navigateur.",
+  deleteProfile: "Supprimer ce profil",
+  deleteProfileConfirm:
+    "Supprimer ce profil et toutes ses données sur cet appareil ? Cette action est irréversible.",
+  forgotProfile: "Phrase secrète oubliée ? Supprimer ce profil",
+  profileSection: "Profil",
+  profileSave: "Enregistrer",
+  profileSaved: "Enregistré.",
+  installApp: "Installer l’application",
+  installIosTitle: "Installer sur iPhone ou iPad",
+  installIosSteps:
+    "Appuyez sur le bouton Partager dans Safari, puis sur « Sur l’écran d’accueil ».",
 };
 
 const mg: Dict = {
@@ -512,6 +568,35 @@ const mg: Dict = {
   goalSaved: "Efa voatahiry",
   suggestApplied: "Tafiditra tao amin’ny lisitrao ny fandaniana naroso.",
   suggestShowAgain: "Aseho indray ny soso-kevitra",
+  profileDefault: "Profil",
+  profileName: "Anarana na solon’anarana",
+  profileVisibleNote:
+    "Aseho eo amin’ny efijery fanidiana ny anarana sy ny sary, alohan’ny hanokafana. Mampiasà solon’anarana raha tianao.",
+  photoAdd: "Ampio sary (tsy voatery)",
+  photoChange: "Ovay ny sary",
+  photoRemove: "Esory ny sary",
+  photoError:
+    "Tsy azo ampiasaina io sary io. Andramo sary JPG, PNG na WebP latsaky ny 8 MB.",
+  pickTitle: "Iza no mampiasa ny Mitsitsy?",
+  pickText:
+    "Samy manana teny miafina sy angona voasoratra mafina ny profil tsirairay.",
+  profileAdd: "Ampio profil",
+  profileNewTitle: "Profil vaovao",
+  switchProfile: "Hanova profil",
+  backButton: "Hiverina",
+  errCreateFailed:
+    "Tsy afaka voatahiry ny profil. Jereo raha mbola misy toerana malalaka ao amin’ny navigateur.",
+  deleteProfile: "Fafana ity profil ity",
+  deleteProfileConfirm:
+    "Fafana ity profil ity sy ny angony rehetra ao amin’ity fitaovana ity? Tsy azo averina izany.",
+  forgotProfile: "Adino ny teny miafina? Fafana ity profil ity",
+  profileSection: "Profil",
+  profileSave: "Tahirizo",
+  profileSaved: "Voatahiry.",
+  installApp: "Apetraho ny rindrambaiko",
+  installIosTitle: "Apetraho amin’ny iPhone na iPad",
+  installIosSteps:
+    "Tsindrio ny bokotra Zaraina ao amin’ny Safari, dia « Ampio amin’ny efijery fandraisana ».",
 };
 
 const dictionaries: Record<Lang, Dict> = { en, fr, mg };
