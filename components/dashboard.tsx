@@ -24,6 +24,7 @@ import { useI18n, type Key } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useVault } from "@/lib/vault";
 import { SuggestionsCard } from "@/components/suggestions-card";
+import { GoalReached } from "@/components/goal-reached";
 
 const toNumber = parseAmount;
 
@@ -382,12 +383,16 @@ export function Dashboard({
               </p>
             ) : (
               <>
-                <GoalChart
-                  points={points}
-                  target={state.goal.target}
-                  format={fmt}
-                  monthLabel={t("monthShort")}
-                />
+                {c.remainingGoal === 0 ? (
+                  <GoalReached />
+                ) : (
+                  <GoalChart
+                    points={points}
+                    target={state.goal.target}
+                    format={fmt}
+                    monthLabel={t("monthShort")}
+                  />
+                )}
                 <p className="text-sm">
                   {c.remainingGoal === 0
                     ? t("goalReached")
