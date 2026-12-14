@@ -162,7 +162,7 @@ export const STEP_TEXT: Record<Lang, Record<StepId, StepText>> = {
     },
     privacy: {
       title: "Private, backed up, offline",
-      text: "No account and no server for your data: only anonymous visit counts are collected. The only exception is a message you choose to send us. Export an encrypted backup in Settings, since a forgotten passphrase cannot be recovered. After your first visit, the app works offline and can be installed.",
+      text: "No account and no server for your data: only anonymous visit counts are collected. The only exception is a message you choose to send us, which includes technical details about your device and your IP address.",
     },
   },
   fr: {
@@ -211,7 +211,7 @@ export const STEP_TEXT: Record<Lang, Record<StepId, StepText>> = {
     },
     privacy: {
       title: "Privé, sauvegardé, hors ligne",
-      text: "Pas de compte ni de serveur pour vos données : seuls des comptages de visites anonymes sont collectés. La seule exception est un message que vous choisissez de nous envoyer. Exportez une sauvegarde chiffrée dans les Réglages, car une phrase secrète oubliée est irrécupérable. Après votre première visite, l’application fonctionne hors ligne et peut être installée.",
+      text: "Pas de compte ni de serveur pour vos données : seuls des comptages de visites anonymes sont collectés. La seule exception est un message que vous choisissez de nous envoyer, qui comprend des informations techniques sur votre appareil et votre adresse IP.",
     },
   },
   mg: {
@@ -260,7 +260,7 @@ export const STEP_TEXT: Record<Lang, Record<StepId, StepText>> = {
     },
     privacy: {
       title: "Tsiambaratelo, backup, tsy misy internet",
-      text: "Tsy misy kaonty na serivera ho an’ny angonao: kajy fitsidihana tsy fantatra anarana ihany no angonina. Ny hafatra safidinao halefa aminay ihany no hafa. Avoaka backup voasoratra mafina ao amin’ny Fandrindrana, satria tsy azo averina ny teny miafina adino. Aorian’ny fitsidihanao voalohany, mandeha tsy misy internet ny rindrambaiko ary azo apetraka.",
+      text: "Tsy misy kaonty na serivera ho an’ny angonao: kajy fitsidihana tsy fantatra anarana ihany no angonina. Ny hafatra safidinao halefa aminay ihany no hafa, ka tafiditra ao ny mombamomba ny fitaovanao sy ny adiresy IP-nao.",
     },
   },
 };

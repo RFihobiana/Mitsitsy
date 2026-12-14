@@ -211,8 +211,6 @@ const en = {
   fbMessagePlaceholder: "Write here…",
   fbEmail: "Your email (optional)",
   fbEmailHint: "Only if you want an answer. Leave it empty to stay anonymous.",
-  fbPrivacy:
-    "Only your message, its category, the app language and your email (if you give it) are sent. Your salary, expenses and goals are never included.",
   fbSend: "Send",
   fbSending: "Sending…",
   fbSent: "Thank you!",
@@ -223,6 +221,14 @@ const en = {
     "You seem to be offline. Sending needs internet. Your text is still here, try again later.",
   fbTooMany: "Too many messages. Please wait a few minutes.",
   fbError: "The message could not be sent. Please try again later.",
+  fbPrivacy:
+    "Sent with your message: its category, the app language, your email (if you give it) and the device details in the box above. Your IP address is also added automatically, to help us block spam. Your salary, expenses and goals are never included.",
+  fbDeviceNote:
+    "Please keep this block: it helps us find and fix problems on your device. You can delete it if you prefer.",
+  fbTooLong:
+    "Your message is too long (2000 characters maximum, not counting the device block).",
+  fbReload: "This form expired. Please reload the page and try again.",
+  fbEmailBad: "This email address does not look valid.",
 };
 
 export type Key = keyof typeof en;
@@ -438,8 +444,6 @@ const fr: Dict = {
   fbEmail: "Votre e-mail (facultatif)",
   fbEmailHint:
     "Seulement si vous voulez une réponse. Laissez vide pour rester anonyme.",
-  fbPrivacy:
-    "Seuls votre message, sa catégorie, la langue de l’application et votre e-mail (si vous le donnez) sont envoyés. Votre salaire, vos dépenses et vos objectifs ne sont jamais inclus.",
   fbSend: "Envoyer",
   fbSending: "Envoi…",
   fbSent: "Merci !",
@@ -450,6 +454,14 @@ const fr: Dict = {
     "Vous semblez hors ligne. L’envoi nécessite internet. Votre texte est conservé, réessayez plus tard.",
   fbTooMany: "Trop de messages. Patientez quelques minutes.",
   fbError: "Le message n’a pas pu être envoyé. Réessayez plus tard.",
+  fbPrivacy:
+    "Sont envoyés avec votre message : sa catégorie, la langue de l’application, votre e-mail (si vous le donnez) et les informations sur l’appareil du bloc ci-dessus. Votre adresse IP est aussi ajoutée automatiquement, pour nous aider à bloquer le spam. Votre salaire, vos dépenses et vos objectifs ne sont jamais inclus.",
+  fbDeviceNote:
+    "Merci de garder ce bloc : il nous aide à trouver et corriger les problèmes sur votre appareil. Vous pouvez le supprimer si vous préférez.",
+  fbTooLong:
+    "Votre message est trop long (2000 caractères maximum, sans compter le bloc d’informations).",
+  fbReload: "Ce formulaire a expiré. Rechargez la page et réessayez.",
+  fbEmailBad: "Cette adresse e-mail ne semble pas valide.",
 };
 
 const mg: Dict = {
@@ -664,8 +676,6 @@ const mg: Dict = {
   fbEmail: "Ny mailakao (tsy voatery)",
   fbEmailHint:
     "Raha te hahazo valiny ihany. Avelao foana raha te hijanona tsy fantatra anarana.",
-  fbPrivacy:
-    "Ny hafatrao, ny sokajiny, ny fiteny ampiasaina ary ny mailakao (raha omenao) ihany no alefa. Tsy tafiditra mihitsy ny karama, ny fandaniana ary ny tanjonao.",
   fbSend: "Alefaso",
   fbSending: "Mandefa…",
   fbSent: "Misaotra!",
@@ -676,6 +686,14 @@ const mg: Dict = {
     "Toa tsy misy internet ianao. Mila internet ny fandefasana. Mijanona ny soratrao, andramo indray any aoriana.",
   fbTooMany: "Be loatra ny hafatra. Andraso minitra vitsy.",
   fbError: "Tsy afaka nalefa ny hafatra. Andramo indray any aoriana.",
+  fbPrivacy:
+    "Alefa miaraka amin’ny hafatrao: ny sokajiny, ny fiteny ampiasaina, ny mailakao (raha omenao) ary ny mombamomba ny fitaovana ao amin’ilay sakana etsy ambony. Ampiana ho azy koa ny adiresy IP-nao, mba hanampy anay hanakana ny spam. Tsy tafiditra mihitsy ny karama, ny fandaniana ary ny tanjonao.",
+  fbDeviceNote:
+    "Azafady, tazony ity sakana ity: manampy anay hitady sy hanamboatra ny olana amin’ny fitaovanao izy. Azonao fafana raha tianao.",
+  fbTooLong:
+    "Lava loatra ny hafatrao (2000 tarehintsoratra no ambony indrindra, ankoatra ilay sakana).",
+  fbReload: "Lany daty ity fisie ity. Avereno ny pejy ary andramo indray.",
+  fbEmailBad: "Toa tsy mazava ity adiresy mailaka ity.",
 };
 
 const dictionaries: Record<Lang, Dict> = { en, fr, mg };

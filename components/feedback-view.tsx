@@ -1,12 +1,27 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { buildDeviceBlock } from "@/lib/device-info";
+import {
+  MAX_TOTAL,
+  MAX_USER_TEXT,
+  MIN_USER_TEXT,
+  replaceBlock,
+  splitMessage,
+} from "@/lib/feedback";
 import { useI18n, type Key } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
   { id: "idea", label: "fbIdea" },
@@ -15,8 +30,6 @@ const CATEGORIES = [
   { id: "other", label: "fbOther" },
 ] as const;
 
-const MAX = 2000;
-const MIN = 10;
 const fieldClass =
   "w-full rounded-md border border-input bg-card px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
@@ -26,29 +39,87 @@ export function FeedbackView() {
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState(""); // honeypot, must stay empty
+  const [token, setToken] = useState("");
   const [phase, setPhase] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<Key | "">("");
+  const ready = useRef(false);
+
+  const loadToken = useCallback(async (): Promise<string> => {
+    try {
+      const res = await fetch("/api/feedback/token", { cache: "no-store" });
+      if (res.ok) {
+        const json = (await res.json()) as { token?: string };
+        if (json.token) {
+          setToken(json.token);
+          return json.token;
+        }
+      }
+    } catch {
+      /* offline: retried when sending */
+    }
+    return "";
+  }, []);
+
+  useEffect(() => {
+    void loadToken();
+  }, [loadToken]);
+
+  // Put the device block in the box, and refresh it when the language changes.
+  useEffect(() => {
+    const block = buildDeviceBlock(t("fbDeviceNote"), lang);
+    if (!ready.current) {
+      ready.current = true;
+      setMessage(`\n\n${block}`);
+    } else {
+      setMessage((prev) => replaceBlock(prev, block));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
+  const { user } = splitMessage(message);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
-    if (message.trim().length < MIN) return setError("fbTooShort");
+    if (user.length < MIN_USER_TEXT) return setError("fbTooShort");
+    if (user.length > MAX_USER_TEXT || message.length > MAX_TOTAL)
+      return setError("fbTooLong");
     if (!navigator.onLine) return setError("fbOffline");
 
     setPhase("sending");
     try {
+      const current = token || (await loadToken());
+      if (!current) {
+        setPhase("idle");
+        return setError("fbError");
+      }
       const res = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ category, message, email, website, lang }),
+        body: JSON.stringify({
+          category,
+          message,
+          email,
+          website,
+          lang,
+          token: current,
+        }),
       });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+
       if (res.ok) {
-        setMessage("");
+        setMessage(`\n\n${buildDeviceBlock(t("fbDeviceNote"), lang)}`);
         setEmail("");
         setPhase("sent");
+        void loadToken();
         return;
       }
-      setError(res.status === 429 ? "fbTooMany" : "fbError");
+      if (data.error !== "message" && data.error !== "email") void loadToken(); // the token was used
+      if (data.error === "token") setError("fbReload");
+      else if (res.status === 429) setError("fbTooMany");
+      else if (data.error === "message") setError("fbTooShort");
+      else if (data.error === "email") setError("fbEmailBad");
+      else setError("fbError");
     } catch {
       setError("fbOffline");
     }
@@ -98,16 +169,20 @@ export function FeedbackView() {
                 <Label htmlFor="fb-message">{t("fbMessage")}</Label>
                 <textarea
                   id="fb-message"
-                  required
-                  rows={6}
-                  maxLength={MAX}
+                  rows={10}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder={t("fbMessagePlaceholder")}
-                  className={`${fieldClass} min-h-32 py-2`}
+                  className={`${fieldClass} min-h-48 py-2`}
                 />
-                <p className="text-right text-xs text-muted-foreground">
-                  {message.length} / {MAX}
+                <p
+                  className={cn(
+                    "text-right text-xs",
+                    user.length > MAX_USER_TEXT
+                      ? "text-destructive"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  {user.length} / {MAX_USER_TEXT}
                 </p>
               </div>
 
