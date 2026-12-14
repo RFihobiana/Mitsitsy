@@ -199,6 +199,30 @@ const en = {
   installIosTitle: "Install on iPhone or iPad",
   installIosSteps: "Tap the Share button in Safari, then “Add to Home Screen”.",
   savingsShareLabel: "Share to save (%)",
+  feedbackLink: "Send feedback",
+  fbTitle: "Your feedback",
+  fbIntro: "Found a problem or have an idea? Tell us. We read every message.",
+  fbType: "What is it about?",
+  fbIdea: "An idea",
+  fbProblem: "A problem",
+  fbCompliment: "A compliment",
+  fbOther: "Something else",
+  fbMessage: "Your message",
+  fbMessagePlaceholder: "Write here…",
+  fbEmail: "Your email (optional)",
+  fbEmailHint: "Only if you want an answer. Leave it empty to stay anonymous.",
+  fbPrivacy:
+    "Only your message, its category, the app language and your email (if you give it) are sent. Your salary, expenses and goals are never included.",
+  fbSend: "Send",
+  fbSending: "Sending…",
+  fbSent: "Thank you!",
+  fbSentText: "Your message has been sent.",
+  fbAnother: "Send another message",
+  fbTooShort: "Please write at least 10 characters.",
+  fbOffline:
+    "You seem to be offline. Sending needs internet. Your text is still here, try again later.",
+  fbTooMany: "Too many messages. Please wait a few minutes.",
+  fbError: "The message could not be sent. Please try again later.",
 };
 
 export type Key = keyof typeof en;
@@ -400,6 +424,32 @@ const fr: Dict = {
   installIosSteps:
     "Appuyez sur le bouton Partager dans Safari, puis sur « Sur l’écran d’accueil ».",
   savingsShareLabel: "Part à épargner (%)",
+  feedbackLink: "Envoyer un avis",
+  fbTitle: "Votre avis",
+  fbIntro:
+    "Un problème ou une idée ? Dites-le-nous. Nous lisons chaque message.",
+  fbType: "De quoi s’agit-il ?",
+  fbIdea: "Une idée",
+  fbProblem: "Un problème",
+  fbCompliment: "Un compliment",
+  fbOther: "Autre chose",
+  fbMessage: "Votre message",
+  fbMessagePlaceholder: "Écrivez ici…",
+  fbEmail: "Votre e-mail (facultatif)",
+  fbEmailHint:
+    "Seulement si vous voulez une réponse. Laissez vide pour rester anonyme.",
+  fbPrivacy:
+    "Seuls votre message, sa catégorie, la langue de l’application et votre e-mail (si vous le donnez) sont envoyés. Votre salaire, vos dépenses et vos objectifs ne sont jamais inclus.",
+  fbSend: "Envoyer",
+  fbSending: "Envoi…",
+  fbSent: "Merci !",
+  fbSentText: "Votre message a bien été envoyé.",
+  fbAnother: "Envoyer un autre message",
+  fbTooShort: "Écrivez au moins 10 caractères.",
+  fbOffline:
+    "Vous semblez hors ligne. L’envoi nécessite internet. Votre texte est conservé, réessayez plus tard.",
+  fbTooMany: "Trop de messages. Patientez quelques minutes.",
+  fbError: "Le message n’a pas pu être envoyé. Réessayez plus tard.",
 };
 
 const mg: Dict = {
@@ -600,6 +650,32 @@ const mg: Dict = {
   installIosSteps:
     "Tsindrio ny bokotra Zaraina ao amin’ny Safari, dia « Ampio amin’ny efijery fandraisana ».",
   savingsShareLabel: "Anjara hotehirizina (%)",
+  feedbackLink: "Alefaso ny hevitrao",
+  fbTitle: "Ny hevitrao",
+  fbIntro:
+    "Nahita olana na manana hevitra ve ianao? Lazao anay. Vakintsika ny hafatra rehetra.",
+  fbType: "Momba ny inona?",
+  fbIdea: "Hevitra",
+  fbProblem: "Olana",
+  fbCompliment: "Fiderana",
+  fbOther: "Hafa",
+  fbMessage: "Ny hafatrao",
+  fbMessagePlaceholder: "Soraty eto…",
+  fbEmail: "Ny mailakao (tsy voatery)",
+  fbEmailHint:
+    "Raha te hahazo valiny ihany. Avelao foana raha te hijanona tsy fantatra anarana.",
+  fbPrivacy:
+    "Ny hafatrao, ny sokajiny, ny fiteny ampiasaina ary ny mailakao (raha omenao) ihany no alefa. Tsy tafiditra mihitsy ny karama, ny fandaniana ary ny tanjonao.",
+  fbSend: "Alefaso",
+  fbSending: "Mandefa…",
+  fbSent: "Misaotra!",
+  fbSentText: "Tafaterina ny hafatrao.",
+  fbAnother: "Alefaso hafatra hafa",
+  fbTooShort: "Soraty 10 tarehintsoratra farafahakeliny.",
+  fbOffline:
+    "Toa tsy misy internet ianao. Mila internet ny fandefasana. Mijanona ny soratrao, andramo indray any aoriana.",
+  fbTooMany: "Be loatra ny hafatra. Andraso minitra vitsy.",
+  fbError: "Tsy afaka nalefa ny hafatra. Andramo indray any aoriana.",
 };
 
 const dictionaries: Record<Lang, Dict> = { en, fr, mg };
