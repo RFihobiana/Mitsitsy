@@ -229,6 +229,7 @@ const en = {
     "Your message is too long (2000 characters maximum, not counting the device block).",
   fbReload: "This form expired. Please reload the page and try again.",
   fbEmailBad: "This email address does not look valid.",
+  madeBy: "Created by",
 };
 
 export type Key = keyof typeof en;
@@ -462,6 +463,7 @@ const fr: Dict = {
     "Votre message est trop long (2000 caractères maximum, sans compter le bloc d’informations).",
   fbReload: "Ce formulaire a expiré. Rechargez la page et réessayez.",
   fbEmailBad: "Cette adresse e-mail ne semble pas valide.",
+  madeBy: "Créé par",
 };
 
 const mg: Dict = {
@@ -694,6 +696,7 @@ const mg: Dict = {
     "Lava loatra ny hafatrao (2000 tarehintsoratra no ambony indrindra, ankoatra ilay sakana).",
   fbReload: "Lany daty ity fisie ity. Avereno ny pejy ary andramo indray.",
   fbEmailBad: "Toa tsy mazava ity adiresy mailaka ity.",
+  madeBy: "Noforonin’i",
 };
 
 const dictionaries: Record<Lang, Dict> = { en, fr, mg };

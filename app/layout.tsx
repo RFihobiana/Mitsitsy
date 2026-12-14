@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer";
 import { TopBar } from "@/components/top-bar";
 import { SettingsProvider } from "@/lib/settings";
 import { InstallProvider } from "@/lib/install";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mitsitsy-tsara.vercel.app"),
@@ -45,6 +46,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   verification: { google: "eLRiXQ2YhX7cM9m4SRFCJSlVFV8iaQ6QvRr9RpQYf24" },
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.author.name,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

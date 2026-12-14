@@ -1,6 +1,14 @@
 import { Dashboard } from "@/components/dashboard";
 import { Hero } from "@/components/hero";
 import { VaultGate } from "@/components/vault-gate";
+import { siteConfig } from "@/lib/site";
+
+const author = {
+  "@type": "Person",
+  name: siteConfig.author.name,
+  url: siteConfig.author.url,
+  sameAs: [siteConfig.author.url],
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -12,6 +20,8 @@ const jsonLd = {
   inLanguage: ["fr", "en", "mg"],
   description: "Épargnez votre salaire d’abord, dépensez ce qui reste.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "MGA" },
+  author,
+  creator: author,
 };
 
 export default function Home() {
