@@ -1,4 +1,4 @@
-const CACHE = "mitsitsy-v3";
+const CACHE = "mitsitsy-v4";
 const PRECACHE = [
   "/",
   "/tutorial",

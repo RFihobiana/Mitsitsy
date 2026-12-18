@@ -14,7 +14,7 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
   if (mode === "hidden") return null;
 
   return (
-    <div className="relative">
+    <div className="relative" data-tour="install">
       <Button
         variant="outline"
         size={compact ? "icon" : "default"}

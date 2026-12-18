@@ -10,6 +10,7 @@ export function Footer() {
     <footer className="mt-12 flex flex-col items-center gap-2 text-center text-xs text-muted-foreground">
       <Link
         href="/feedback"
+        data-tour="feedback"
         className="text-primary underline-offset-4 hover:underline"
       >
         {t("feedbackLink")}

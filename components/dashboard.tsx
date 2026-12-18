@@ -190,7 +190,7 @@ export function Dashboard({
               </div>
             </div>
           </CardContent>
-          {!sandbox && <SuggestionsCard state={state} setState={setState} />}
+          <SuggestionsCard state={state} setState={setState} />
         </Card>
 
         <Card data-tour="overview">

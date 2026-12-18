@@ -79,7 +79,7 @@ export function SuggestionsCard({
   };
 
   return (
-    <Card>
+    <Card data-tour="suggestions">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Lightbulb className="h-4 w-4 text-primary" /> {t("suggestTitle")}

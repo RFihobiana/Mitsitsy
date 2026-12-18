@@ -230,6 +230,8 @@ const en = {
   fbReload: "This form expired. Please reload the page and try again.",
   fbEmailBad: "This email address does not look valid.",
   madeBy: "Created by",
+  profileDemoTitle: "Practice: your profile",
+  profileDemoPreview: "This is how it appears on the lock screen",
 };
 
 export type Key = keyof typeof en;
@@ -464,6 +466,8 @@ const fr: Dict = {
   fbReload: "Ce formulaire a expiré. Rechargez la page et réessayez.",
   fbEmailBad: "Cette adresse e-mail ne semble pas valide.",
   madeBy: "Créé par",
+  profileDemoTitle: "Exercice : votre profil",
+  profileDemoPreview: "Voici comment il apparaît sur l’écran de verrouillage",
 };
 
 const mg: Dict = {
@@ -697,6 +701,8 @@ const mg: Dict = {
   fbReload: "Lany daty ity fisie ity. Avereno ny pejy ary andramo indray.",
   fbEmailBad: "Toa tsy mazava ity adiresy mailaka ity.",
   madeBy: "Noforonin’i",
+  profileDemoTitle: "Fampiharana: ny profilao",
+  profileDemoPreview: "Toy izao no fisehoany eo amin’ny efijery fanidiana",
 };
 
 const dictionaries: Record<Lang, Dict> = { en, fr, mg };

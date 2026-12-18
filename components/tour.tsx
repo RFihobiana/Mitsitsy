@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { CryptoDemo } from "@/components/crypto-demo";
 import { Dashboard } from "@/components/dashboard";
+import { ProfileDemo } from "@/components/profile-demo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DEFAULT_STATE, type FinanceState } from "@/lib/finance";
 import { useI18n } from "@/lib/i18n";
@@ -24,13 +25,15 @@ export function Tour() {
   const { t, lang } = useI18n();
   const [state, setState] = useState<FinanceState>(DEFAULT_STATE); // practice data only, never saved
   const [attempted, setAttempted] = useState(false);
+  const [profileName, setProfileName] = useState("");
   const [index, setIndex] = useState(0);
 
   const total = STEP_META.length;
   const finished = index >= total;
   const meta = finished ? null : STEP_META[index];
   const text = meta ? STEP_TEXT[lang][meta.id] : null;
-  const done = meta ? isDone(meta.id, state, attempted) : true;
+  const flags = { crypto: attempted, profile: profileName.trim().length > 0 };
+  const done = meta ? isDone(meta.id, state, flags) : true;
 
   // Highlight the target of the current step and bring it into view.
   useEffect(() => {
@@ -50,13 +53,16 @@ export function Tour() {
   const restart = () => {
     setState(DEFAULT_STATE);
     setAttempted(false);
+    setProfileName("");
     setIndex(0);
   };
 
   const helper = () => {
     if (!meta) return;
-    if (meta.id === "crypto") setIndex(index + 1);
-    else setState(autofill(meta.id, state));
+    if (meta.id === "crypto") return setIndex(index + 1);
+    if (meta.id === "profile")
+      return setProfileName(`${t("profileDefault")} 1`);
+    setState(autofill(meta.id, state, t));
   };
 
   return (
@@ -199,11 +205,10 @@ export function Tour() {
           <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
           {t("tutorialPractice")}
         </p>
-        <div className="rounded-xl border border-dashed border-primary/30 p-3 sm:p-4">
+        <div className="grid gap-5 rounded-xl border border-dashed border-primary/30 p-3 sm:p-4">
           <Dashboard sandbox={{ state, setState }} />
-          <div className="mt-5">
-            <CryptoDemo state={state} onAttempt={() => setAttempted(true)} />
-          </div>
+          <ProfileDemo name={profileName} onName={setProfileName} />
+          <CryptoDemo state={state} onAttempt={() => setAttempted(true)} />
         </div>
       </div>
     </div>
